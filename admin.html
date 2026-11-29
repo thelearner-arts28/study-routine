@@ -163,7 +163,7 @@ html.rp .nm{font-weight:inherit!important;font-size:1em}
 <body>
 <div id="gate"></div>
 <div id="app" class="hide">
-  <header class="bar"><div class="hl"><div class="av" id="av">A</div><div><div class="hi" id="hi"></div><div class="hs"><span id="who"></span> · <a href="./">← site · v28</a></div></div></div><div class="hr"><span class="live" id="live"><i></i><b id="lv">Live</b></span><span id="lp"></span><button id="out">Log out</button></div></header>
+  <header class="bar"><div class="hl"><div class="av" id="av">A</div><div><div class="hi" id="hi"></div><div class="hs"><span id="who"></span> · <a href="./">← site · v29</a></div></div></div><div class="hr"><span class="live" id="live"><i></i><b id="lv">Live</b></span><span id="lp"></span><button id="out">Log out</button></div></header>
   <nav class="tabs" id="tabs"></nav>
   <main id="main"></main>
 </div>
@@ -219,7 +219,7 @@ function gate(){const e0=($('ge')||{}).value||'',fx=[['🛡️','7%','16%','0s']
  <div class="card"><div class="top"><h2>${t('si')}</h2>${pill()}</div><p class="mut" style="margin:0 0 6px">${t('sub')}</p>
  <div class="fd"><span class="ic">✉️</span><input id="ge" type="email" placeholder="${t('em')}" aria-label="${t('em')}" autocomplete="email" value="${esc(e0)}"></div>
  <div class="fd"><span class="ic">🔒</span><input id="gp" type="password" placeholder="${t('pw')}" aria-label="${t('pw')}" autocomplete="current-password"><button type="button" class="ey" data-eye aria-label="show">👁</button></div>
- <button id="gb" class="go">${t('go')}</button><p class="msg" id="gm">${esc(gMsg)}</p><div class="back"><a href="./">← Learner site · v28</a></div></div></div>`}
+ <button id="gb" class="go">${t('go')}</button><p class="msg" id="gm">${esc(gMsg)}</p><div class="back"><a href="./">← Learner site · v29</a></div></div></div>`}
 async function signin(){const em=$('ge').value.trim(),pw=$('gp').value;if(!em||!pw)return;if(!C()){gMsg='⚠ '+t('nc');gate();return}
  const m=$('gm');m.style.color='';m.textContent=t('wait');$('gb').disabled=true;
  try{const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})},false);setS(j);
@@ -428,10 +428,14 @@ async function aiAct(fn,msg){try{await fn();toast('✓ '+msg);await loadAI()}cat
 /* ---------- ব্যাকআপ ট্যাব ---------- */
 function bkTab(){return`<div class="pn"><h3>💾 ${tr('ব্যাকআপ ও পুনরুদ্ধার','Backup & restore')}</h3><p class="mut">${tr('বড় কোনো পরিবর্তনের আগে (যেমন ডেটাবেজ আপডেট) ব্যাকআপ নামিয়ে রাখুন। এতে সব প্রশ্ন, কাঠামো ও AI সেটিংস থাকে। API Key কখনো থাকে না।','Download a backup before big changes. It contains all questions, structure and AI settings. API keys are never included.')}</p>
  <div class="tools"><button class="ok" data-bkx>⬇ ${tr('ব্যাকআপ নামান (JSON)','Download backup (JSON)')}</button><label class="fileb o">⬆ ${tr('ব্যাকআপ থেকে পুনরুদ্ধার','Restore from backup')}<input type="file" id="bkF" accept=".json" hidden></label></div><p class="msg" style="text-align:left">${esc(BKM)}</p>
- <p class="mut">${tr('পুনরুদ্ধারে একই প্রশ্ন নতুন করে যোগ হয় না, বিদ্যমান প্রশ্ন আপডেট হয়। এছাড়া Supabase ড্যাশবোর্ডের নিজস্ব ডেটাবেজ ব্যাকআপও চালু রাখুন।','Restore updates existing questions and adds missing ones. Also keep Supabase own database backups enabled.')}</p></div>`}
-async function bkExport(){try{await loadAll();await loadTax();const pv=await api('/rest/v1/ai_providers?select=*&order=sort.asc').catch(()=>[]),ct=await api('/rest/v1/ai_categories?select=*').catch(()=>[]);
- const dump={app:'the-learner',version:1,at:new Date().toISOString(),questions:ALL.map(r=>({key:r.key,status:r.status,owner:r.owner,data:r.data})),taxonomy:TAX.map(({id,...x})=>x),ai_providers:pv.map(({id,...x})=>x),ai_categories:ct.map(({id,...x})=>x)};
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dump,null,1)],{type:'application/json'}));a.download='the-learner-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();BKM='✓ '+fm(dump.questions.length)+tr('টি প্রশ্ন, ',' questions, ')+fm(dump.taxonomy.length)+tr('টি কাঠামো-সারি সহ ব্যাকআপ নামানো হয়েছে',' structure rows saved');render()}catch(e){BKM='⚠ '+bad(e);render()}}
+ <p class="mut">${tr('পুনরুদ্ধারে একই প্রশ্ন নতুন করে যোগ হয় না, বিদ্যমান প্রশ্ন আপডেট হয়। এছাড়া Supabase ড্যাশবোর্ডের নিজস্ব ডেটাবেজ ব্যাকআপও চালু রাখুন।','Restore updates existing questions and adds missing ones. Also keep Supabase own database backups enabled.')}</p></div>
+ <div class="pn" style="border:2px solid #fecdd3"><h3 style="color:#be123c">🗑 ${tr('বিপদ-অঞ্চল: সব প্রশ্ন মুছে নতুন করে শুরু','Danger zone: delete ALL questions and start fresh')}</h3><p class="mut">${tr('সব প্রকাশিত ও অপেক্ষমাণ প্রশ্ন ডেটাবেজ থেকে চিরতরে মুছে যাবে। কাঠামো (অধ্যায়ের তালিকা), AI সেটিংস ও শিক্ষার্থীদের ব্যক্তিগত প্রশ্ন মুছবে না। মোছার আগে নিজে থেকে একটি ব্যাকআপ ফাইল নামবে (ব্যাকআপ না নামলে কিছু মোছা হবে না) এবং ইতিহাসেও একটি কপি থাকবে। এরপর “➕ Add” ট্যাব থেকে নতুন প্রশ্ন যোগ করুন।','Every published and pending question is permanently removed. Structure, AI settings and students private questions stay. A backup file downloads first (nothing is deleted if it fails) and a copy is kept in history.')}</p><p><b>${fm(ALL.length)}</b> ${tr('টি প্রশ্ন এখন আছে','questions currently')} (${fm(ALL.filter(r=>r.status==='approved').length)} ${tr('প্রকাশিত','published')}, ${fm(ALL.filter(r=>r.status!=='approved').length)} ${tr('অপেক্ষায়','pending')})</p><button class="dg" data-bkdel ${ALL.length&&!busy?'':'disabled'}>🗑 ${tr('সব প্রশ্ন মুছুন…','Delete all questions…')}</button></div>`}
+async function bkExport(){try{await loadAll();
+ const soft=async path=>{try{return await api(path)}catch(e){if(e.status===404)return[];throw e}}; // টেবিল না থাকলে (404) খালি, অন্য ত্রুটিতে ব্যাকআপ ব্যর্থ
+ const tx=await soft('/rest/v1/taxonomy?select=*&order=id.asc&limit=5000'),pv=await soft('/rest/v1/ai_providers?select=*&order=sort.asc'),ct=await soft('/rest/v1/ai_categories?select=*');TAX=tx;
+ const dump={app:'the-learner',version:1,at:new Date().toISOString(),questions:ALL.map(r=>({key:r.key,status:r.status,owner:r.owner,data:r.data})),taxonomy:tx.map(({id,...x})=>x),ai_providers:pv.map(({id,...x})=>x),ai_categories:ct.map(({id,...x})=>x)};
+ if(dump.questions.length!==ALL.length)throw Error('count mismatch');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dump,null,1)],{type:'application/json'}));a.download='the-learner-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();BKM='✓ '+fm(dump.questions.length)+tr('টি প্রশ্ন, ',' questions, ')+fm(dump.taxonomy.length)+tr('টি কাঠামো-সারি সহ ব্যাকআপ নামানো হয়েছে',' structure rows saved');render();return true}catch(e){BKM='⚠ '+tr('ব্যাকআপ সম্পূর্ণ হয়নি: ','Backup incomplete: ')+bad(e);render();return false}}
 async function bkImport(f){try{const j=JSON.parse(await f.text());if(j.app!=='the-learner'||!Array.isArray(j.questions))throw Error(tr('এটি THE LEARNER-এর ব্যাকআপ ফাইল নয়','Not a THE LEARNER backup'));
  if(!confirm(tr(fm(j.questions.length)+'টি প্রশ্ন পুনরুদ্ধার করবেন?','Restore '+j.questions.length+' questions?')))return;let n=0;
  for(let i=0;i<j.questions.length;i+=50){const rows=j.questions.slice(i,i+50).map(r=>({key:r.key,owner:S.uid,status:r.status||'approved',data:r.data}));await api('/rest/v1/public_questions?on_conflict=key',{method:'POST',headers:{Prefer:'return=minimal,resolution=merge-duplicates'},body:JSON.stringify(rows)},true);n+=rows.length}
@@ -464,7 +468,7 @@ document.addEventListener('change',e=>{if(e.target.id==='qf'){sf=e.target.value;
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='ge'||e.target.id==='gp'))signin()});
 document.addEventListener('visibilitychange',()=>{});
 /* ---------- ঘটনা (নতুন ট্যাবগুলোর জন্য) ---------- */
-document.addEventListener('click',async e=>{const el=e.target.closest&&e.target.closest('[data-ed],[data-ne],[data-sa],[data-adan],[data-adnew],[data-adap],[data-adsv],[data-adall],[data-adclr],[data-adsample],[data-edsv],[data-edx],[data-eddl],[data-edrs],[data-mv],[data-mvd],[data-mvc],[data-txe],[data-txd],[data-txa],[data-txb],[data-qafx],[data-aisv],[data-aitg],[data-aidl],[data-aiadd],[data-aicd],[data-aica],[data-aist],[data-bkx]');if(!el)return;e.preventDefault();const d=el.dataset;
+document.addEventListener('click',async e=>{const el=e.target.closest&&e.target.closest('[data-ed],[data-ne],[data-sa],[data-adan],[data-adnew],[data-adap],[data-adsv],[data-adall],[data-adclr],[data-adsample],[data-edsv],[data-edx],[data-eddl],[data-edrs],[data-mv],[data-mvd],[data-mvc],[data-txe],[data-txd],[data-txa],[data-txb],[data-qafx],[data-aisv],[data-aitg],[data-aidl],[data-aiadd],[data-aicd],[data-aica],[data-aist],[data-bkx],[data-bkdel]');if(!el)return;e.preventDefault();const d=el.dataset;
  if(d.ed!==undefined)return openEdit(d.ed);
  if(d.ne!==undefined){ne=!ne;shown=50;return render()}
  if(d.sa!==undefined){document.querySelectorAll('#main .sk[data-sk]').forEach(c=>SEL.add(+c.dataset.sk));return render()}
@@ -498,7 +502,16 @@ document.addEventListener('click',async e=>{const el=e.target.closest&&e.target.
  if(d.aica!==undefined){const n=$('ncN').value.trim();if(!n)return;return aiAct(()=>api('/rest/v1/ai_categories',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({slug:'c'+Date.now().toString(36),name:n,sort:AIC.length+1})},true),tr('যুক্ত হয়েছে','Added'))}
  if(d.aicd!==undefined)return aiAct(()=>api('/rest/v1/ai_categories?id=eq.'+d.aicd,{method:'DELETE',headers:{Prefer:'return=minimal'}},true),tr('সরানো হয়েছে','Removed'));
  if(d.aist!==undefined){const l=Math.max(0,parseInt($('stL').value,10)||0);return aiAct(()=>api('/rest/v1/ai_settings?on_conflict=key',{method:'POST',headers:{Prefer:'return=minimal,resolution=merge-duplicates'},body:JSON.stringify([{key:'daily_limit_user_total',value:l},{key:'classify_provider',value:$('stC').value}])},true),tr('সংরক্ষিত','Saved'))}
- if(d.bkx!==undefined)return bkExport()});
+ if(d.bkx!==undefined)return bkExport();
+ if(d.bkdel!==undefined){const n=ALL.length;if(!n||busy)return;const w1='সব মুছুন',w2='DELETE ALL',pn=ALL.filter(r=>r.status!=='approved').length;
+  const v=prompt(tr(`⚠ ${n}টি প্রশ্ন (প্রকাশিত ${n-pn}, অপেক্ষায় ${pn}) চিরতরে মুছে যাবে।\nআগে একটি ব্যাকআপ ফাইল নামবে।\n\nনিশ্চিত হলে ঠিক এই লেখাটি টাইপ করুন: ${w1}`,`⚠ ${n} questions will be permanently deleted.\nA backup file downloads first.\n\nTo confirm, type exactly: ${w2}`),'');
+  if(v===null)return;if(![w1,w2].includes(v.trim())){BKM='⚠ '+tr('লেখা মেলেনি, কিছু মোছা হয়নি।','Text did not match, nothing was deleted.');render();return}
+  busy=true;render();
+  try{if(!(await bkExport())){busy=false;BKM='⚠ '+tr('ব্যাকআপ নামেনি, তাই কিছু মোছা হয়নি।','Backup failed, so nothing was deleted.');render();return}
+   await api('/rest/v1/question_history',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify([{question_id:null,action:'delete_all',before:{count:n,questions:ALL.map(r=>({key:r.key,status:r.status,data:r.data}))},after:null}])},true);
+   await api('/rest/v1/public_questions?id=gt.0',{method:'DELETE',headers:{Prefer:'return=minimal'}},true);
+   SEL.clear();AS.items=[];await loadAll();BKM='✓ '+fm(n)+tr('টি প্রশ্ন মুছে ফেলা হয়েছে। ব্যাকআপ ফাইলটি নিরাপদে রাখুন। এখন “➕ Add” ট্যাব থেকে নতুন প্রশ্ন যোগ করুন।',' questions deleted. Keep the backup file safe. Now add new ones from the “➕ Add” tab.')}catch(e){BKM='⚠ '+bad(e)}
+  busy=false;render();return}});
 document.addEventListener('change',async e=>{const x=e.target,d=x.dataset||{};
  if(x.id==='adS'){AS.subject=x.value;AS.items=[];return render()}
  if(x.id==='adF'){let t=AS.text||'';for(const f of x.files)t+=(t?'\n\n':'')+await f.text();AS.text=t;x.value='';return render()}
