@@ -163,7 +163,7 @@ html.rp .nm{font-weight:inherit!important;font-size:1em}
 <body>
 <div id="gate"></div>
 <div id="app" class="hide">
-  <header class="bar"><div class="hl"><div class="av" id="av">A</div><div><div class="hi" id="hi"></div><div class="hs"><span id="who"></span> · <a href="./">← site · v29</a></div></div></div><div class="hr"><span class="live" id="live"><i></i><b id="lv">Live</b></span><span id="lp"></span><button id="out">Log out</button></div></header>
+  <header class="bar"><div class="hl"><div class="av" id="av">A</div><div><div class="hi" id="hi"></div><div class="hs"><span id="who"></span> · <a href="./">← site · v30</a></div></div></div><div class="hr"><span class="live" id="live"><i></i><b id="lv">Live</b></span><span id="lp"></span><button id="out">Log out</button></div></header>
   <nav class="tabs" id="tabs"></nav>
   <main id="main"></main>
 </div>
@@ -219,7 +219,7 @@ function gate(){const e0=($('ge')||{}).value||'',fx=[['🛡️','7%','16%','0s']
  <div class="card"><div class="top"><h2>${t('si')}</h2>${pill()}</div><p class="mut" style="margin:0 0 6px">${t('sub')}</p>
  <div class="fd"><span class="ic">✉️</span><input id="ge" type="email" placeholder="${t('em')}" aria-label="${t('em')}" autocomplete="email" value="${esc(e0)}"></div>
  <div class="fd"><span class="ic">🔒</span><input id="gp" type="password" placeholder="${t('pw')}" aria-label="${t('pw')}" autocomplete="current-password"><button type="button" class="ey" data-eye aria-label="show">👁</button></div>
- <button id="gb" class="go">${t('go')}</button><p class="msg" id="gm">${esc(gMsg)}</p><div class="back"><a href="./">← Learner site · v29</a></div></div></div>`}
+ <button id="gb" class="go">${t('go')}</button><p class="msg" id="gm">${esc(gMsg)}</p><div class="back"><a href="./">← Learner site · v30</a></div></div></div>`}
 async function signin(){const em=$('ge').value.trim(),pw=$('gp').value;if(!em||!pw)return;if(!C()){gMsg='⚠ '+t('nc');gate();return}
  const m=$('gm');m.style.color='';m.textContent=t('wait');$('gb').disabled=true;
  try{const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})},false);setS(j);
